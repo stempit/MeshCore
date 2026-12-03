@@ -26,6 +26,7 @@ constexpr const char* kPrefsSeed[] = {
     "set txdelay 2",
     "set rxdelay 5",
     "set loop.detect minimal",
+    "set multi.acks 1",             // ACK per heard copy (DM reliability in storms)
     "set tx 22",
     "set advert.interval 240",
     "set flood.advert.interval 24",

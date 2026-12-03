@@ -9,7 +9,7 @@ class VolatileRTCClock : public mesh::RTCClock {
   uint64_t accumulator;
   unsigned long prev_millis;
 public:
-  VolatileRTCClock() { base_time = DateTime(__DATE__, __TIME__).unixtime(); accumulator = 0; prev_millis = millis(); }   // fallback floor = firmware build time
+  VolatileRTCClock() { base_time = DateTime(__DATE__, __TIME__).unixtime() - 86400; accumulator = 0; prev_millis = millis(); }   // fallback floor = build time (-1d margin for local build TZ vs UTC)
   uint32_t getCurrentTime() override { return base_time + accumulator/1000; }
   void setCurrentTime(uint32_t time) override { base_time = time; accumulator = 0; prev_millis = millis(); }
 
